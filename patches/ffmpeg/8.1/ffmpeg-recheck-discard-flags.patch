@@ -1,6 +1,6 @@
 --- a/libavformat/hls.c
 +++ b/libavformat/hls.c
-@@ -2558,8 +2569,10 @@
+@@ -2607,8 +2618,10 @@
      HLSContext *c = s->priv_data;
      int ret, i, minplaylist = -1;
  

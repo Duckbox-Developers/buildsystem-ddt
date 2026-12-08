@@ -1,6 +1,6 @@
 --- a/configure
 +++ b/configure
-@@ -6633,17 +6633,10 @@
+@@ -6637,17 +6637,10 @@
  
      # Check toolchain ISA level
      if enabled mips64; then

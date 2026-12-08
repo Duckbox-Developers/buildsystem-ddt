@@ -1,6 +1,6 @@
 --- a/configure
 +++ b/configure
-@@ -6017,17 +6017,10 @@ elif enabled mips; then
+@@ -6029,17 +6029,10 @@ elif enabled mips; then
  
      # Check toolchain ISA level
      if enabled mips64; then
