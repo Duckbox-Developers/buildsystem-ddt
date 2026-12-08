@@ -108,7 +108,8 @@ COMMON_PATCHES_3_14 = \
 		armbox/vuplus_common/3_14_0005-uaccess-dont-mark-register-as-const.patch \
 		armbox/vuplus_common/3_14_0006-makefile-disable-warnings.patch \
 		armbox/vuplus_common/3_14_linux_dvb_adapter.patch \
-		armbox/vuplus_common/3_14_fix-multiple-defs-yyloc.patch
+		armbox/vuplus_common/3_14_fix-multiple-defs-yyloc.patch \
+		armbox/vuplus_common/3_14_linux_keep_bolt_splash.patch
 
 COMMON_PATCHES_4_1 = \
 		kernel-gcc-support/kernel-add-support-for-gcc6.patch \
