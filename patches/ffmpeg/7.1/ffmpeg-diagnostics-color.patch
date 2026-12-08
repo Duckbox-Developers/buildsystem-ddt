@@ -1,6 +1,6 @@
 --- a/configure.orig
 +++ b/configure
-@@ -7609,7 +7602,6 @@
+@@ -7613,7 +7613,6 @@
      check_cflags -Werror=return-type
      check_cflags -Werror=vla
      check_cflags -Wformat
