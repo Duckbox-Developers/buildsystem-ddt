@@ -2,9 +2,9 @@ diff --git a/networking/telnetd.c b/networking/telnetd.c
 index f06e958..27e6c93 100644
 --- a/networking/telnetd.c
 +++ b/networking/telnetd.c
-@@ -661,6 +661,161 @@
- 	}
- 	return ts->size < TO_NET_BUFSIZE;
+@@ -651,6 +651,161 @@
+ 		return end_session(ts); /* nothing to send */
+ 	return 0; /* stay alive yet: need to drain data to net */
  }
 +#include <ifaddrs.h>
 +static int is_permitted_ipv4_connection(unsigned long ipv4)
@@ -162,10 +162,10 @@ index f06e958..27e6c93 100644
 +	return ret;
 +}
  
- /* Read from pty to buffer, handling vhangup() EIO retries */
- static int pty_to_net__read(void *this)
-@@ -999,6 +1154,14 @@
- //TODO: accept4(SOCK_NONBLOCK) - can remove ndelay_on() in make_new_session
+ /* Read from pty to p2n buffer, handling vhangup() EIO retries */
+ static int pty2net_read(void *this)
+@@ -987,6 +1142,14 @@
+ //in make_new_session() fails and *dies*, killing all other sessions too.
  	if (fd >= 0) {
  		close_on_exec_on(fd);
 +
