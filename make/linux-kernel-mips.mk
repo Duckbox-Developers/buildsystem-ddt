@@ -211,7 +211,8 @@ DM8000_PATCHES = \
 		mipsbox/dm8000/0015-fcrypt-fix-bitoperation-for-gcc.patch \
 		mipsbox/dm8000/fix-multiple-defs-yyloc.patch \
 		mipsbox/dm8000/rtl8152.patch \
-		mipsbox/dm8000/devinitdata-gcc11.patch
+		mipsbox/dm8000/devinitdata-gcc11.patch \
+		mipsbox/dm8000/posix-timers-return-timex-on-success.patch
 
 DM7020HD_PATCHES = \
 		$(DM8000_PATCHES)
@@ -246,7 +247,8 @@ DM820_PATCHES = \
 		mipsbox/dm820/0001-log2-give-up-on-gcc-constant-optimizations.patch \
 		mipsbox/dm820/0002-cp1emu-do-not-use-bools-for-arithmetic.patch \
 		mipsbox/dm820/0003-makefile-silence-packed-not-aligned-warn.patch \
-		mipsbox/dm820/0004-fcrypt-fix-bitoperation-for-gcc.patch
+		mipsbox/dm820/0004-fcrypt-fix-bitoperation-for-gcc.patch \
+		mipsbox/dm820/posix-timers-return-timex-on-success.patch
 
 DM7080_PATCHES = \
 		$(DM820_PATCHES)
