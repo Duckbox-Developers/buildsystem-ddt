@@ -309,7 +309,6 @@ ifeq ($(BOXTYPE), $(filter $(BOXTYPE), vuduo vuduo2 vuuno vuultimo))
 	$(TOUCH)
 endif
 ifeq ($(BOXTYPE), $(filter $(BOXTYPE), dm800))
-	$(TARGET)-strip "$(KERNEL_DIR)/vmlinux"
 	gzip -9c < "$(KERNEL_DIR)/vmlinux" > "$(KERNEL_DIR)/vmlinux-$(KERNEL_VER)-$(BOXTYPE).gz"
 	install -m 644 $(KERNEL_DIR)/vmlinux-$(KERNEL_VER)-$(BOXTYPE).gz $(TARGET_DIR)/boot/
 	ln -sf vmlinux-$(KERNEL_VER)-$(BOXTYPE).gz $(TARGET_DIR)/boot/vmlinux
