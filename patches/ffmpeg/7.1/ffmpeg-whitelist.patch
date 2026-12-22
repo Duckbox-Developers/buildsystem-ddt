@@ -17,3 +17,20 @@ index 4846bbd8c6..978bf72994 100644
      if (uc->protocol_blacklist && av_match_list(uc->prot->name, uc->protocol_blacklist, ',') > 0) {
          av_log(uc, AV_LOG_ERROR, "Protocol '%s' on blacklist '%s'!\n", uc->prot->name, uc->protocol_blacklist);
          return AVERROR(EINVAL);
+--- a/libavformat/http.c
++++ b/libavformat/http.c
+@@ -250,12 +250,12 @@
+     use_proxy  = !ff_http_match_no_proxy(env_no_proxy, hostname) &&
+                  proxy_path && av_strstart(proxy_path, "http://", NULL);
+     freeenv_utf8(env_no_proxy);
+-
++/*
+     if (h->protocol_whitelist && av_match_list(proto, h->protocol_whitelist, ',') <= 0) {
+         av_log(h, AV_LOG_ERROR, "Protocol '%s' not on whitelist '%s'!\n", proto, h->protocol_whitelist);
+         return AVERROR(EINVAL);
+     }
+-
++*/
+     if (h->protocol_blacklist && av_match_list(proto, h->protocol_blacklist, ',') > 0) {
+         av_log(h, AV_LOG_ERROR, "Protocol '%s' on blacklist '%s'!\n", proto, h->protocol_blacklist);
+         return AVERROR(EINVAL);
