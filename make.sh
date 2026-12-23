@@ -66,7 +66,7 @@ if [ "$1" != "" ]; then
 		hd51|h7|bre2ze4k|e4hdultra|vusolo4k|vuuno4k|vuultimo4k|vuzero4k|vuuno4kse|vuuno4k|vuduo4k|vuduo4kse|dm900|dm920)
 			echo "BOXARCH=arm" >> config
 			echo "BS_GCC_VER=8.5.0" >> config
-			echo "FFMPEG_VER=4.4" >> config
+			echo "FFMPEG_VER=6.1" >> config
 			make printenv
 			exit
 		;;
@@ -80,7 +80,7 @@ if [ "$1" != "" ]; then
 		vuduo|vuduo2|vuuno|vuultimo|dm800se|dm800sev2|dm8000|dm7020hd|dm820|dm7080)
 			echo "BOXARCH=mips" >> config
 			echo "BS_GCC_VER=8.5.0" >> config
-			echo "FFMPEG_VER=4.4" >> config
+			echo "FFMPEG_VER=6.1" >> config
 			make printenv
 			exit
 		;;
@@ -313,8 +313,8 @@ elif [ "$BOXARCH" == "arm" -o "$BOXARCH" == "mips" ]; then
 	case $3 in
 		[1-6]) REPLY=$3;;
 		*)	echo -e "\nFFMPEG version:"
-			echo -e "   \033[01;32m1)  FFMPEG 4.4    GIT\033[00m" && CNT=$(($CNT+1))
-			echo "   2)  FFMPEG 6.1    GIT [experimental]" && CNT=$(($CNT+1))
+			echo "   1)  FFMPEG 4.4    GIT" && CNT=$(($CNT+1))
+			echo -e "   \033[01;32m2)  FFMPEG 6.1    GIT\033[00m" && CNT=$(($CNT+1))
 			if [ "$BOXTYPE" != "dcube" -a "$BOXTYPE" != "dm800" ]; then
 				echo "   3)  FFMPEG 7.1    GIT [experimental]" && CNT=$(($CNT+1))
 				echo "   4)  FFMPEG 8.0    GIT [experimental]" && CNT=$(($CNT+1))
@@ -332,7 +332,7 @@ elif [ "$BOXARCH" == "arm" -o "$BOXARCH" == "mips" ]; then
 		4)  FFMPEG_VER="8.0";;
 		5)  FFMPEG_VER="8.1";;
 		6)  FFMPEG_VER="master";;
-		*)  FFMPEG_VER="4.4";;
+		*)  FFMPEG_VER="6.1";;
 	esac
 	echo "FFMPEG_VER=$FFMPEG_VER" >> config
 fi
