@@ -5,7 +5,7 @@
 
 OSCAM_FLAVOUR ?= oscam
 
-ifeq ($(OSCAM_FLAVOUR), oscam-git)
+ifeq ($(OSCAM_FLAVOUR), oscam)
 OSCAM_FLAVOUR_URL = https://git.streamboard.tv/common/oscam.git
 OSCAM_FLAVOUR_DIR = oscam.git
 OSCAM_SOURCE_DIR  = oscam
