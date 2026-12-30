@@ -976,11 +976,11 @@ endif
 #
 # oscam
 #
-	if [ -e $(TARGET_DIR)/../oscam-svn/oscam*libusb ]; then \
-		cp -f $(TARGET_DIR)/../oscam-svn/oscam*libusb $(RELEASE_DIR)/var/emu/oscam; \
+	if [ -e $(TARGET_DIR)/../oscam-git/oscam*libusb ]; then \
+		cp -f $(TARGET_DIR)/../oscam-git/oscam*libusb $(RELEASE_DIR)/var/emu/oscam; \
 	fi
-	if [ -e $(TARGET_DIR)/../oscam-svn/oscam*libdvbcsa ]; then \
-		cp -f $(TARGET_DIR)/../oscam-svn/oscam*libdvbcsa $(RELEASE_DIR)/var/emu/oscam; \
+	if [ -e $(TARGET_DIR)/../oscam-git/oscam*libdvbcsa ]; then \
+		cp -f $(TARGET_DIR)/../oscam-git/oscam*libdvbcsa $(RELEASE_DIR)/var/emu/oscam; \
 	fi
 
 #
