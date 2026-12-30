@@ -30,6 +30,7 @@ endif
 ifneq ($(BOXARCH), sh4)
 ifeq ($(ST_LIBDVBCSA), 1)
 	ST_DVBCSA = USE_LIBDVBCSA=1 LIBDVBCSA_LIB=$(TARGET_LIB_DIR)/libdvbcsa.a
+	D_DVBCSA = $(D)/libdvbcsa
 endif
 endif
 ifeq ($(ST_LIBSSL), 1)
@@ -41,6 +42,7 @@ endif
 
 ifneq ($(BOXARCH), sh4)
 	STREAMRELAY = MODULE_STREAMRELAY
+	D_DVBCSA = $(D)/libdvbcsa
 endif
 
 # -----------------------------------------------------------------------------
@@ -127,11 +129,7 @@ $(D)/oscam.do_compile:
 		CC_OPTS=" -Os -pipe "
 	@touch $@
 
-ifneq ($(BOXARCH), sh4)
-$(D)/oscam: $(D)/bootstrap $(D)/openssl $(D)/libusb $(D)/libdvbcsa oscam.do_prepare oscam.do_compile
-else
-$(D)/oscam: $(D)/bootstrap $(D)/openssl $(D)/libusb oscam.do_prepare oscam.do_compile
-endif
+$(D)/oscam: $(D)/bootstrap $(D)/openssl $(D)/libusb $(D_DVBCSA) oscam.do_prepare oscam.do_compile
 	rm -rf $(TARGET_DIR)/../$(OSCAM_FLAVOUR)
 	mkdir $(TARGET_DIR)/../$(OSCAM_FLAVOUR)
 	cp -pR $(SOURCE_DIR)/$(OSCAM_SOURCE_DIR)/Distribution/* $(TARGET_DIR)/../$(OSCAM_FLAVOUR)/
