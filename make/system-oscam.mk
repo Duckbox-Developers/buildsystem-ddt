@@ -20,9 +20,11 @@ OSCAM_CLONE       = git clone
 endif
 
 ST_LIBCRYPTO ?= 0
-ST_LIBDVBCSA ?= 1
+ST_LIBDVBCSA ?= 0
 ST_LIBSSL ?= 0
 ST_LIBUSB ?= 0
+
+M_STREAMRELAY ?= 0
 
 ifeq ($(ST_LIBCRYPTO), 1)
 	ST_CRYPTO = LIBCRYPTO_LIB=$(TARGET_LIB_DIR)/libcrypto.a
@@ -40,7 +42,7 @@ ifeq ($(ST_LIBUSB), 1)
 	ST_USB = LIBUSB_LIB=$(TARGET_LIB_DIR)/libusb-1.0.a
 endif
 
-ifneq ($(BOXARCH), sh4)
+ifeq ($(M_STREAMRELAY), 1)
 	STREAMRELAY = MODULE_STREAMRELAY
 	D_DVBCSA = $(D)/libdvbcsa
 endif
